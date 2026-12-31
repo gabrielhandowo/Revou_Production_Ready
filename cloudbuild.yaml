@@ -1,5 +1,4 @@
 steps:
-  # Sync the dags directory with your Composer GCS bucket
   - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
     entrypoint: 'gcloud'
     args:
@@ -9,4 +8,4 @@ steps:
       - '--delete-unmatched-destination-objects'
       - '--exclude=^(\.git/|README\.md$|cloudbuild\.yaml$|airflow_monitoring\.py$)'
       - '.'
-      - 'gs://${_COMPOSER_BUCKET}/dags'
+      - 'gs://asia-southeast2-revoufsda20-fc3ec59e-bucket/dags'
